@@ -1,0 +1,28 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.rsuser
+
+# .NET
+bin/
+obj/
+TestResults/
+coverage/
+coverage-report/
+
+# Angular / Node
+node_modules/
+dist/
+.angular/cache/
+npm-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local environment
+.env
+.env.*
+!.env.example

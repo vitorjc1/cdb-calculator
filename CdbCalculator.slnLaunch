@@ -1,0 +1,11 @@
+[
+  {
+    "Name": "API + Angular",
+    "Projects": [
+      {
+        "Path": "CdbCalculator.Api\\CdbCalculator.Api.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

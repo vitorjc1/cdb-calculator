@@ -1,0 +1,86 @@
+<main class="min-h-screen bg-slate-950 px-4 py-10 text-slate-50">
+  <section class="mx-auto flex w-full max-w-2xl flex-col gap-8">
+    <header class="flex flex-col gap-3">
+      <p class="text-sm font-semibold uppercase tracking-wide text-slate-300">Calculadora CDB</p>
+      <h1 id="page-title" class="text-3xl font-semibold tracking-tight sm:text-4xl">
+        Simule o rendimento bruto e líquido do seu investimento.
+      </h1>
+      <p class="text-base leading-7 text-slate-300">
+        Informe o valor inicial e o prazo de resgate. O cálculo é feito pela Web API usando CDI de 0,9% e TB de 108%.
+      </p>
+    </header>
+
+    <section class="rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-2xl shadow-slate-950/40" aria-label="Formulário de cálculo do CDB">
+      <form class="flex flex-col gap-5" [formGroup]="form" (ngSubmit)="calculate()" novalidate>
+        <div class="flex flex-col gap-2">
+          <label for="initialValue" class="text-sm font-medium text-slate-100">Valor inicial</label>
+          <input
+            id="initialValue"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            formControlName="initialValue"
+            placeholder="1.000,00"
+            class="rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-base text-slate-50 outline-none transition focus:border-blue-500"
+            (keydown)="handleInitialValueKeydown($event)"
+            (input)="handleInitialValueInput($event)"
+            (blur)="formatInitialValue()"
+          />
+          @if (form.controls.initialValue.touched && form.controls.initialValue.invalid) {
+            <p class="text-sm text-rose-300">Informe um valor monetário positivo.</p>
+          }
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label for="months" class="text-sm font-medium text-slate-100">Prazo em meses</label>
+          <input
+            id="months"
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            spellcheck="false"
+            formControlName="months"
+            placeholder="12"
+            class="rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-base text-slate-50 outline-none transition focus:border-blue-500"
+            (keydown)="handleMonthsKeydown($event)"
+            (input)="handleMonthsInput($event)"
+            (blur)="normalizeMonths()"
+          />
+          @if (form.controls.months.touched && form.controls.months.invalid) {
+            <p class="text-sm text-rose-300">Informe um prazo inteiro maior que 1 mês.</p>
+          }
+        </div>
+
+        <button
+          type="submit"
+          [disabled]="isLoading()"
+          class="rounded-xl bg-blue-800 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-wait disabled:bg-slate-700"
+        >
+          {{ isLoading() ? 'Calculando...' : 'Calcular investimento' }}
+        </button>
+      </form>
+
+      @if (errorMessage(); as message) {
+        <p class="mt-4 text-sm text-rose-300">{{ message }}</p>
+      }
+
+      @if (result(); as calculation) {
+        <div class="mt-6 flex flex-col gap-3 border-t border-slate-800 pt-6" aria-live="polite">
+          <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+            <span class="block text-sm font-medium text-slate-300">Resultado bruto</span>
+            <strong class="mt-2 block text-2xl font-semibold text-slate-50">
+              {{ calculation.grossAmount | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+            </strong>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950 p-4">
+            <span class="block text-sm font-medium text-slate-300">Resultado líquido</span>
+            <strong class="mt-2 block text-2xl font-semibold text-slate-50">
+              {{ calculation.netAmount | currency:'BRL':'symbol':'1.2-2':'pt-BR' }}
+            </strong>
+          </div>
+        </div>
+      }
+    </section>
+  </section>
+</main>
